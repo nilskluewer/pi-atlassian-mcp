@@ -47,7 +47,9 @@ try {
 		assert.equal(options.args[1], "https://mcp.atlassian.com/v2/mcp?tools=all");
 		for (const name of forwarded) assert.equal(options.env[name], process.env[name], name);
 		assert.equal(options.env.PROXY_TEST_SECRET, undefined);
-		assert.equal(options.env.HOME, process.env.HOME);
+		// MCP's default environment inherits USERPROFILE on Windows, HOME on POSIX.
+		const homeKey = process.platform === "win32" ? "USERPROFILE" : "HOME";
+		assert.equal(options.env[homeKey], process.env[homeKey]);
 		console.log(`ok proxy environment: ${proxy ?? "no proxy"}`);
 	}
 } finally {
