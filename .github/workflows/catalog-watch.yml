@@ -1,0 +1,30 @@
+name: Catalog watch
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: catalog-watch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check filtered results while tracking issue is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh issue view 3 --json state --jq .state)" = OPEN || exit 0
+          result=$(python3 scripts/check-catalog.py)
+          echo "$result" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$result" == Confirmed:* ]]; then
+            gh issue close 3 --comment "$result"
+          else
+            last=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/3/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' | tail -1)
+            if [[ "$result" != "$last" ]]; then gh issue comment 3 --body "$result"; fi
+          fi
