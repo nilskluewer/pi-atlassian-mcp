@@ -1,7 +1,7 @@
 {
   "name": "@nilskluewer/pi-atlassian-mcp",
-  "version": "0.3.1",
-  "description": "Bridge the Atlassian MCP server v2 (Jira, Confluence, Bitbucket, Loom) into Pi with per-session, opt-in tool selection.",
+  "version": "0.3.2",
+  "description": "Atlassian Rovo MCP integration for the Pi coding agent: use Jira, Confluence, Bitbucket, and Loom with per-session opt-in tool selection.",
   "type": "module",
   "keywords": [
     "pi-package",
@@ -12,7 +12,10 @@
     "atlassian",
     "jira",
     "confluence",
-    "rovo"
+    "rovo",
+    "rovo-mcp",
+    "bitbucket",
+    "loom"
   ],
   "author": {
     "name": "Nils Klüwer",

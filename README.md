@@ -1,6 +1,6 @@
 # pi-atlassian-mcp
 
-Bridge the [Atlassian MCP server](https://github.com/atlassian/atlassian-mcp-server) (Jira, Confluence, Compass, Bitbucket) into [Pi](https://pi.dev), with **per-session, opt-in tool selection** and optional **Confluence page-tree authorization**.
+Connect the [Pi coding agent](https://pi.dev) to the [Atlassian Rovo MCP Server](https://github.com/atlassian/atlassian-mcp-server) for Jira, Confluence, Bitbucket, and Loom. Select tools per session and optionally restrict Confluence access by page tree.
 
 Pi deliberately ships without built-in MCP support.
 This extension adds it for one specific server, and adds the thing a generic MCP client usually lacks: precise control over *which* tools are exposed and *when*.
