@@ -1,6 +1,6 @@
 {
   "name": "@nilskluewer/pi-atlassian-mcp",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Atlassian Rovo MCP integration for the Pi coding agent: use Jira, Confluence, Bitbucket, and Loom with per-session opt-in tool selection.",
   "type": "module",
   "keywords": [

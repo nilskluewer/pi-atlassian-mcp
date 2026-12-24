@@ -1,5 +1,8 @@
 # pi-atlassian-mcp
 
+[![npm version](https://img.shields.io/npm/v/@nilskluewer/pi-atlassian-mcp?style=for-the-badge)](https://www.npmjs.com/package/@nilskluewer/pi-atlassian-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
 Connect the [Pi coding agent](https://pi.dev) to the [Atlassian Rovo MCP Server](https://github.com/atlassian/atlassian-mcp-server) for Jira, Confluence, Bitbucket, and Loom. Select tools per session and optionally restrict Confluence access by page tree.
 
 Pi deliberately ships without built-in MCP support.
