@@ -5,10 +5,11 @@ from urllib.request import urlopen
 
 AUTHOR = 'nilskluewer'
 URL = f'https://pi.dev/packages?q={AUTHOR}'
+# pi-gemini-search is deprecated on npm and replaced by pi-web-search-research-llm-gcp.
 EXPECTED = {f'@{AUTHOR}/pi-' + suffix for suffix in (
     'atlassian-mcp', 'auto-permission-gate', 'cache-guard', 'copy-to-clipboard',
     'cost-transparency-statusline', 'gcp-agent-platform', 'read-aloud', 'subagent',
-)} | {'pi-gemini-search', 'pi-web-search-research-llm-gcp'}
+)} | {'pi-web-search-research-llm-gcp'}
 
 
 class Results(HTMLParser):
